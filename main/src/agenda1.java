@@ -85,15 +85,10 @@ public class agenda1 {
                 int pe = Integer.parseInt(pil);
                 if (pe<=idactual){
                     System.out.println("El usuario existe, actualmente se llama " + nombre[pe-1] + " que nombre quieres que tenga:");
+                    sc.nextLine();
                     pil = sc.nextLine().trim();
-                    while(pil!=""){
-                    if (pil.equals("")) {
-                        System.out.println("El nombre no puede estar vacio: ");
-                    }
-                    pil = sc.nextLine().trim();
-                    }
                     System.out.println("El nuevo nombre del contacto es " + pil + ".");
-                    nombre[pe] = pil;
+                    nombre[pe-1] = pil;
                 }
             } else if (opcion == 4) {
                 System.out.println("Has escogido la opcion de eliminar un contacto, escoje el ID de el usuario a eliminar.");
@@ -103,14 +98,10 @@ public class agenda1 {
                 }
                 int pe = Integer.parseInt(pil);
                 if (pe<=idactual){
-                    System.out.println("El usuario existe, actualmente se llama " + nombre[pe] + ", seguro que quieres eliminarlo, 1 si, cualquier otra cosa no.");
-                    pil = sc.nextLine().trim();
-                    if (!pil.equals("1")){
-                        System.out.println("El usuario no se ha borrado.");
-                    } else if (pil.equals("1")){
-                        System.out.println("El usuario ha sido eliminado");
-                        nombre[pe]=" ";
-                    }
+                    System.out.println("El usuario existe, actualmente se llama " + nombre[pe-1] + ".");
+                    System.out.println("El usuario ha sido eliminado");
+                    nombre[pe-1]="";
+
                 }
             }  else if (opcion == 5) {
                 System.out.println("Salir");
